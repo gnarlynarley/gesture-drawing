@@ -66,17 +66,25 @@
   let view = $state<ViewState>({ type: "drawing" });
   let playing = $state(true);
 
-  async function loadImage(file: File | null) {
+  async function loadImage(handle: ImageFileHandle | null) {
     try {
-      if (file === null) {
+      if (handle === null) {
         currentFile = null;
       } else {
+        const file = await handle.getFile();
         const src = URL.createObjectURL(file);
         await createImage(src);
         URL.revokeObjectURL(src);
         currentFile = file;
       }
     } catch {
+      if (handle) {
+        alert(`Error loading "${handle.name}"`);
+        const skipped = queue.skip();
+        if (skipped?.type === "picture") {
+          return loadImage(skipped.image);
+        }
+      }
       currentFile = null;
     }
   }
@@ -134,7 +142,7 @@
     }
 
     view = { type: "pending" };
-    await loadImage(await queue.current.image.getFile());
+    await loadImage(queue.current.image);
     totalTime = queue.current.duration * 1000;
     time = queue.current.duration * 1000;
     view = { type: "drawing" };
@@ -148,7 +156,7 @@
     }
     queue.skip();
     view = { type: "pending" };
-    await loadImage(await queue.current.image.getFile());
+    await loadImage(queue.current.image);
     view = { type: "drawing" };
     time = queue.current.duration * 1000;
   }

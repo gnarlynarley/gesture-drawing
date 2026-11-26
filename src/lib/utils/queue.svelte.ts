@@ -47,9 +47,11 @@ export class ScheduleQueue {
       console.warn("Current item being skipped is not of type picture");
     } else {
       const next = this.#random.get();
-      if (!next) return;
+      if (!next) return this.current;
       this.current.image = next;
     }
+
+    return this.current;
   }
 
   getNext(): QueueItem | null {
