@@ -142,7 +142,9 @@
   {/await}
 </div>
 
-<Button onclick={downloadAll}>Download all</Button>
+<Button disabled={entries.length === 0} onclick={downloadAll}>
+  Download all
+</Button>
 
 {#if selectedFile}
   <button type="button" class="fullscreen" onclick={onImageClose}>

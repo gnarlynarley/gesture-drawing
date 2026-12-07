@@ -4,6 +4,7 @@
     MouseEventHandler,
   } from "svelte/elements";
   import Tooltip from "./Tooltip.svelte";
+  import { buttonSounds } from "$lib/attachments/sounds";
 
   type Props = HTMLButtonAttributes & {
     primary?: boolean;
@@ -52,6 +53,7 @@
     onclick={onclickHandler}
     aria-label={tooltip}
     {...props}
+    {@attach buttonSounds()}
   >
     <span class="inner">
       {@render children?.()}
@@ -122,6 +124,10 @@
     &:focus-visible {
       outline: 2px solid var(--color-primary);
       outline-offset: 2px;
+    }
+
+    &:active {
+      translate: 0 1px;
     }
 
     &:hover {

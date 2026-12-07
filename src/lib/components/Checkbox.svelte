@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { buttonSounds } from "$lib/attachments/sounds";
+
   type Props = {
     checked: boolean;
     name: string;
@@ -17,7 +19,7 @@
 {/snippet}
 
 {#if label}
-  <label for={id} class="wrapper">
+  <label for={id} class="wrapper" {@attach buttonSounds("checkbox")}>
     {@render checkbox()}
     <span>{label}</span>
     {#if description}
@@ -25,7 +27,9 @@
     {/if}
   </label>
 {:else}
-  {@render checkbox()}
+  <div {@attach buttonSounds("checkbox")} class="wrapper">
+    {@render checkbox()}
+  </div>
 {/if}
 
 <style>

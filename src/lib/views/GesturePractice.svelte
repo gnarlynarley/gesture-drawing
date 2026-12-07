@@ -260,7 +260,6 @@
 
 {#snippet defaultToolbar()}
   <div class="toolbar">
-    <Button onclick={beep}>Beep</Button>
     {#if view.type === "end"}
       <Button onclick={reset}>
         <RefreshCcwIcon />

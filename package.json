@@ -29,6 +29,7 @@
     "@lucide/svelte": "^1.31.0",
     "@vite-pwa/assets-generator": "^1.0.2",
     "browser-image-compression": "^2.0.2",
+    "button-sounds": "^1.0.2",
     "jszip": "^3.10.2",
     "localforage": "^1.10.0",
     "valibot": "^1.4.2"
